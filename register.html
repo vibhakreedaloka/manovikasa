@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Register — Champion Parenting Masterclass | ManoVikasa</title>
+<meta name="description" content="Reserve your FREE seat for the Champion Parenting Masterclass on 29th November 2026, 11:00 AM IST. Live on Zoom in Kannada + English.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -123,7 +124,7 @@
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    padding: 5px 0;
+    padding: 11px 0;
     border-bottom: 1px solid rgba(0,0,0,0.06);
     font-size: 14px;
   }
@@ -171,8 +172,6 @@
   .contact-item .icon { font-size: 16px; }
 
   /* ── RIGHT PANEL — FORM ── */
-  .right-panel {}
-
   .form-card {
     background: var(--white);
     border-radius: 16px;
@@ -207,6 +206,7 @@
     letter-spacing: 0.02em;
   }
   .form-group label span.req { color: var(--orange); margin-left: 2px; }
+  .form-group label span.opt { color: var(--text-light); font-weight: 400; margin-left: 4px; font-size: 12px; }
 
   .form-input {
     width: 100%;
@@ -306,12 +306,13 @@
     margin-top: 8px;
     letter-spacing: 0.02em;
   }
-  .submit-btn:hover {
+  .submit-btn:hover:not(:disabled) {
     background: var(--orange-dark);
     transform: translateY(-1px);
     box-shadow: 0 10px 28px rgba(232,131,42,0.45);
   }
-  .submit-btn:active { transform: translateY(0); }
+  .submit-btn:active:not(:disabled) { transform: translateY(0); }
+  .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
 
   .form-note {
     font-size: 12px;
@@ -321,34 +322,6 @@
     line-height: 1.5;
   }
   .form-note span { color: var(--green); font-weight: 600; }
-
-  /* ── SUCCESS STATE ── */
-  .success-state {
-    display: none;
-    text-align: center;
-    padding: 20px 0;
-  }
-  .success-icon { font-size: 52px; margin-bottom: 16px; }
-  .success-state h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 24px;
-    color: var(--navy);
-    margin-bottom: 10px;
-  }
-  .success-state p { font-size: 15px; color: var(--text-mid); line-height: 1.65; margin-bottom: 8px; }
-  .success-state .whatsapp-cta {
-    display: inline-block;
-    background: #25D366;
-    color: white;
-    padding: 12px 28px;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: 600;
-    text-decoration: none;
-    margin-top: 16px;
-    transition: background 0.2s;
-  }
-  .success-state .whatsapp-cta:hover { background: #1EB358; }
 
   /* ── FOOTER ── */
   footer {
@@ -361,7 +334,7 @@
   }
   footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
 
-  
+
   @media (max-width: 760px) {
     .page-wrap { display: flex; flex-direction: column; gap: 24px; padding: 24px 16px 48px; }
     .left-col    { display: contents; }
@@ -369,7 +342,6 @@
     .right-panel { order: 2; }
     .left-bottom { order: 3; }
   }
-
 
   .error-msg {
     display: none;
@@ -380,14 +352,28 @@
   }
   .error-msg.visible { display: block; }
   .form-input.error { border-color: #C0392B; box-shadow: 0 0 0 3px rgba(192,57,43,0.1); }
-  .radio-group.error .radio-option:first-child,
-  .radio-group.error { outline: none; }
-  .field-error-group { border: 1.5px solid #C0392B; border-radius: 10px; padding: 2px; }
 
   @media (max-width: 480px) {
     .form-card { padding: 24px 18px; }
   }
 </style>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '800875292318852');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" src="https://www.facebook.com/tr?id=800875292318852&ev=PageView&noscript=1" style="display:none" width="1"/></noscript>
+<!-- End Meta Pixel Code -->
+
 </head>
 <body>
 
@@ -399,6 +385,7 @@
 <!-- NAV -->
 <nav>
   <img src="images/manovikasa-logo_no_bg_dark_text.png" alt="ManoVikasa Champion Parenting" class="nav-logo">
+  <a href="index.html" class="nav-back">← Back</a>
 </nav>
 
 <!-- MAIN -->
@@ -410,13 +397,13 @@
   <div class="left-top">
     <div class="event-badge">🎁 Free Live Masterclass</div>
     <h1 class="event-title">Champion Parenting Masterclass</h1>
-    <p class="event-subtitle">A free 90-minute live session where you learn how to reduce screen time, handle tantrums, and raise a confident, disciplined child — without shouting, guilt, or daily power struggles.</p>
+    <p class="event-subtitle">A free 90-minute live session to understand why your child doesn't listen, cries over small things and constantly asks for the phone — and how you can start responding differently.</p>
 
     <div class="session-details">
       <div class="session-row">
         <span class="session-icon">📅</span>
         <span class="session-label">Date</span>
-        <span class="session-value">Sunday, 7<sup>th</sup> June 2026</span>
+        <span class="session-value">Sunday, 29<sup>th</sup> November 2026</span>
       </div>
       <div class="session-row">
         <span class="session-icon">⏰</span>
@@ -431,12 +418,17 @@
       <div class="session-row">
         <span class="session-icon">🗣️</span>
         <span class="session-label">Language</span>
-        <span class="session-value">KangLish (Kannada + English)</span>
+        <span class="session-value">Kannada + English (Kanglish)</span>
       </div>
       <div class="session-row">
         <span class="session-icon">⏱️</span>
         <span class="session-label">Duration</span>
         <span class="session-value">90 Minutes</span>
+      </div>
+      <div class="session-row">
+        <span class="session-icon">🎟️</span>
+        <span class="session-label">Fee</span>
+        <span class="session-value">FREE · No Payment Required</span>
       </div>
     </div>
 
@@ -445,12 +437,12 @@
   <!-- LEFT BOTTOM: Extra Info -->
   <div class="left-bottom">
     <div class="kannada-note">
-      <strong>ಈ Masterclass ಸಂಪೂರ್ಣ Kannada ನಲ್ಲಿ ನಡೆಯುತ್ತದೆ</strong>
-      This masterclass will be conducted fully in Kannada + English — comfortable for every Kannada-speaking parent.
+      <strong>ಈ Masterclass ಸಂಪೂರ್ಣ Kannada + English ನಲ್ಲಿ ನಡೆಯುತ್ತದೆ</strong>
+      This masterclass will be conducted in Kannada + English — comfortable for every Kannada-speaking parent. Both parents are welcome to attend.
     </div>
 
     <div class="after-reg">
-      <strong>After registration:</strong> You will receive the Zoom link on your email. Make sure to check your inbox (and spam folder) after submitting the form.
+      <strong>After registration:</strong> You will receive the Zoom link on your email. We recommend joining our WhatsApp group for reminders and updates. Make sure to check your inbox (and spam folder) after submitting the form.
     </div>
 
     <div class="contact-block">
@@ -470,38 +462,38 @@
     <div class="form-card">
 
       <div id="formView">
-        <h2>Registration Details</h2>
-        <p class="form-sub">Complete your registration by providing the details below. All fields marked <span style="color:var(--orange)">*</span> are required.</p>
+        <h2>Confirm Your FREE Seat</h2>
+        <p class="form-sub">Complete your registration below. Fields marked <span style="color:var(--orange)">*</span> are required.</p>
 
         <form id="regForm" onsubmit="handleSubmit(event)" novalidate>
 
           <!-- Name -->
           <div class="form-group">
             <label>Full Name <span class="req">*</span></label>
-            <input type="text" class="form-input" id="name" placeholder="Enter your full name">
+            <input type="text" class="form-input" id="name" placeholder="Enter your full name" autocomplete="name">
             <span class="error-msg" id="err-name">Please enter your full name.</span>
           </div>
 
           <!-- Email -->
           <div class="form-group">
             <label>Email Address <span class="req">*</span></label>
-            <input type="email" class="form-input" id="email" placeholder="Enter your email address">
+            <input type="email" class="form-input" id="email" placeholder="Enter your email address" autocomplete="email">
             <span class="error-msg" id="err-email">Please enter a valid email address.</span>
           </div>
 
           <!-- Phone -->
           <div class="form-group">
-            <label>Phone Number <span class="req">*</span></label>
+            <label>WhatsApp Number <span class="req">*</span></label>
             <div class="phone-row">
               <div class="phone-prefix">🇮🇳 +91</div>
-              <input type="tel" class="form-input phone-input" id="phone" placeholder="Enter your mobile number" maxlength="10">
+              <input type="tel" class="form-input phone-input" id="phone" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" autocomplete="tel-national">
             </div>
-            <span class="error-msg" id="err-phone">Please enter a valid 10-digit mobile number.</span>
+            <span class="error-msg" id="err-phone">Please enter a valid 10-digit mobile number (digits only).</span>
           </div>
 
-          <!-- Do you know Kannada -->
+          <!-- Kannada (optional) -->
           <div class="form-group">
-            <label>Do you know Kannada? <span class="req">*</span></label>
+            <label>Do you know Kannada? <span class="opt">(optional)</span></label>
             <div class="radio-group" id="kannadaGroup">
               <label class="radio-option" onclick="selectRadio(this, 'kannadaGroup')">
                 <input type="radio" name="kannada" value="yes_fluent"> Yes, I speak Kannada fluently
@@ -513,25 +505,23 @@
                 <input type="radio" name="kannada" value="no"> No, but I am comfortable with English
               </label>
             </div>
-          <span class="error-msg" id="err-kannada">Please select your Kannada language preference.</span>
           </div>
 
-          <!-- Number of children -->
+          <!-- Number of children (optional) -->
           <div class="form-group">
-            <label>How many children do you have? <span class="req">*</span></label>
-            <select class="form-input" id="numChildren" required>
-              <option value="" disabled selected>Select number of children</option>
+            <label>How many children do you have? <span class="opt">(optional)</span></label>
+            <select class="form-input" id="numChildren">
+              <option value="">Select number of children</option>
               <option value="1">1 child</option>
               <option value="2">2 children</option>
               <option value="3">3 children</option>
               <option value="4+">4 or more children</option>
             </select>
-            <span class="error-msg" id="err-children">Please select how many children you have.</span>
           </div>
 
-          <!-- Age 3-12 -->
+          <!-- Age 3-12 (optional) -->
           <div class="form-group">
-            <label>Are your children in the age group 3–12 years? <span class="req">*</span></label>
+            <label>Are your children in the age group 3–12 years? <span class="opt">(optional)</span></label>
             <div class="radio-group" id="ageGroup">
               <label class="radio-option" onclick="selectRadio(this, 'ageGroup')">
                 <input type="radio" name="ageRange" value="yes_all"> Yes, all my children are between 3–12
@@ -543,22 +533,12 @@
                 <input type="radio" name="ageRange" value="no"> No, my children are outside this age group
               </label>
             </div>
-            <span class="error-msg" id="err-age">Please select your children's age group.</span>
           </div>
 
-          <button type="submit" class="submit-btn">👉 Register Now — It's Free!</button>
+          <button type="submit" class="submit-btn" id="submitBtn">✅ Confirm My FREE Registration</button>
           <p class="form-note"><span>🔒 Secure & Private</span> · Your details will never be shared with anyone</p>
 
         </form>
-      </div>
-
-      <!-- Success State -->
-      <div class="success-state" id="successView">
-        <div class="success-icon">🎉</div>
-        <h3>You're Registered!</h3>
-        <p>Welcome to the <strong>Champion Parenting Masterclass</strong>.</p>
-        <p>Check your email for the confirmation and Zoom link. See you on <strong>7<sup>th</sup> June 2026 at 11:00 AM IST!</strong></p>
-        <p style="margin-top:12px;font-size:13px;color:var(--text-light);">Didn't receive an email? Check your spam folder or contact us at support@manovikasa.com</p>
       </div>
 
     </div>
@@ -573,6 +553,9 @@
 </footer>
 
 <script>
+// ── DUPLICATE SUBMISSION GUARD ──
+let submitting = false;
+
 function selectRadio(label, groupId) {
   document.querySelectorAll('#' + groupId + ' .radio-option').forEach(el => el.classList.remove('selected'));
   label.classList.add('selected');
@@ -590,68 +573,53 @@ function showError(inputEl, errId) {
   if (err) err.classList.add('visible');
 }
 
+// Allow only digits in phone field
+document.getElementById('phone').addEventListener('input', function() {
+  this.value = this.value.replace(/\D/g, '');
+  clearError(this, 'err-phone');
+});
+
 // Clear errors on input
 document.getElementById('name').addEventListener('input', function() { clearError(this, 'err-name'); });
 document.getElementById('email').addEventListener('input', function() { clearError(this, 'err-email'); });
-document.getElementById('phone').addEventListener('input', function() { clearError(this, 'err-phone'); });
-document.getElementById('numChildren').addEventListener('change', function() { clearError(this, 'err-children'); });
-document.querySelectorAll('input[name="kannada"]').forEach(r => r.addEventListener('change', function() { clearError(null, 'err-kannada'); }));
-document.querySelectorAll('input[name="ageRange"]').forEach(r => r.addEventListener('change', function() { clearError(null, 'err-age'); }));
 
 function handleSubmit(e) {
   e.preventDefault();
 
-  const nameEl     = document.getElementById('name');
-  const emailEl    = document.getElementById('email');
-  const phoneEl    = document.getElementById('phone');
-  const childrenEl = document.getElementById('numChildren');
-  const kannada    = document.querySelector('input[name="kannada"]:checked');
-  const ageRange   = document.querySelector('input[name="ageRange"]:checked');
+  // Prevent duplicate submissions
+  if (submitting) return;
 
-  const name     = nameEl.value.trim();
-  const email    = emailEl.value.trim();
-  const phone    = phoneEl.value.trim();
-  const children = childrenEl.value;
+  const nameEl  = document.getElementById('name');
+  const emailEl = document.getElementById('email');
+  const phoneEl = document.getElementById('phone');
+
+  const name  = nameEl.value.trim();
+  const email = emailEl.value.trim();
+  const phone = phoneEl.value.trim();
 
   let firstError = null;
   let hasError = false;
 
-  // Validate each field
+  // Validate name
   if (!name) {
     showError(nameEl, 'err-name');
     if (!firstError) firstError = nameEl;
     hasError = true;
   } else { clearError(nameEl, 'err-name'); }
 
+  // Validate email
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     showError(emailEl, 'err-email');
     if (!firstError) firstError = emailEl;
     hasError = true;
   } else { clearError(emailEl, 'err-email'); }
 
-  if (!phone || phone.length < 10) {
+  // Validate phone: exactly 10 digits
+  if (!phone || !/^\d{10}$/.test(phone)) {
     showError(phoneEl, 'err-phone');
     if (!firstError) firstError = phoneEl;
     hasError = true;
   } else { clearError(phoneEl, 'err-phone'); }
-
-  if (!kannada) {
-    showError(null, 'err-kannada');
-    if (!firstError) firstError = document.querySelector('input[name="kannada"]');
-    hasError = true;
-  } else { clearError(null, 'err-kannada'); }
-
-  if (!children) {
-    showError(childrenEl, 'err-children');
-    if (!firstError) firstError = childrenEl;
-    hasError = true;
-  } else { clearError(childrenEl, 'err-children'); }
-
-  if (!ageRange) {
-    showError(null, 'err-age');
-    if (!firstError) firstError = document.querySelector('input[name="ageRange"]');
-    hasError = true;
-  } else { clearError(null, 'err-age'); }
 
   if (hasError) {
     firstError.focus();
@@ -659,34 +627,44 @@ function handleSubmit(e) {
     return;
   }
 
-  // All valid — send data to Google Sheets then redirect
-  const encodedName = encodeURIComponent(name.split(' ')[0]);
+  // Lock the form
+  submitting = true;
+  const submitBtn = document.getElementById('submitBtn');
+  submitBtn.textContent = "Registering...";
+  submitBtn.disabled = true;
+
+  // Build payload (optional fields included only if filled)
+  const kannada  = document.querySelector('input[name="kannada"]:checked');
+  const ageRange = document.querySelector('input[name="ageRange"]:checked');
+  const children = document.getElementById('numChildren').value;
 
   const payload = {
-    webinarDate: "7th June 2026",
-    name: name,
-    email: email,
-    phone: phone,
-    kannada: document.querySelector('input[name="kannada"]:checked').value,
-    children: children,
-    ageRange: document.querySelector('input[name="ageRange"]:checked').value
+    webinarDate: "29th November 2026",
+    name:        name,
+    email:       email,
+    phone:       phone,
+    kannada:     kannada  ? kannada.value  : "",
+    children:    children ? children       : "",
+    ageRange:    ageRange ? ageRange.value : ""
   };
 
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbybqt2jyRjGssMhFECIQomlj-5FtQdb5hG8ou3P8AnkPCgreGPKDJ2xTdPiEHLw4KkK8A/exec";
 
-  const submitBtn = document.querySelector('.submit-btn');
-  submitBtn.textContent = "Registering...";
-  submitBtn.disabled = true;
+  // Encode only the first name for the thank-you greeting
+  const firstName = encodeURIComponent(name.split(' ')[0]);
 
+  // Send to Google Sheets then redirect regardless (no-cors cannot confirm delivery)
   fetch(SCRIPT_URL, {
     method: "POST",
-    mode: "no-cors",
+    mode:   "no-cors",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload)
+    body:   JSON.stringify(payload)
   })
-  .catch(() => {}) // no-cors means we can't read response, so silently continue
+  .catch(() => {
+    // Expected with no-cors — cannot read response; proceed to thank-you page
+  })
   .finally(() => {
-    window.location.href = 'thankyou.html?name=' + encodedName;
+    window.location.href = 'thankyou.html?name=' + firstName;
   });
 }
 </script>

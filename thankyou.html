@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>You're Registered! — Champion Parenting Masterclass | ManoVikasa</title>
+<title>Congratulations! You're In! — Champion Parenting Masterclass | ManoVikasa</title>
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -17,8 +18,6 @@
     --white: #FFFFFF;
     --green: #1A9E52;
     --green-dark: #157A40;
-    --blue-cal: #2F6FBF;
-    --blue-cal-dark: #255999;
     --text-dark: #1A1A1A;
     --text-mid: #444444;
     --text-light: #777777;
@@ -55,7 +54,7 @@
   }
 
   .card {
-    max-width: 700px;
+    max-width: 640px;
     width: 100%;
     text-align: center;
   }
@@ -70,7 +69,7 @@
 
   .card h1 {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(32px, 5vw, 52px);
+    font-size: clamp(28px, 5vw, 48px);
     font-weight: 800;
     color: var(--white);
     margin-bottom: 10px;
@@ -79,19 +78,12 @@
   .card h1 em { font-style: italic; color: var(--orange-light); }
 
   .seat-confirmed {
-    font-size: clamp(15px, 2.5vw, 18px);
-    color: rgba(255,255,255,0.85);
-    margin-bottom: 6px;
-    line-height: 1.6;
+    font-size: clamp(15px, 2.2vw, 17px);
+    color: rgba(255,255,255,0.82);
+    margin-bottom: 32px;
+    line-height: 1.65;
   }
   .seat-confirmed strong { color: var(--white); }
-
-  .email-note {
-    font-size: 15px;
-    color: rgba(255,255,255,0.6);
-    margin-bottom: 40px;
-    line-height: 1.6;
-  }
 
   /* ── SESSION STRIP ── */
   .session-strip {
@@ -102,14 +94,14 @@
     border: 1px solid rgba(255,255,255,0.14);
     border-radius: 12px;
     overflow: hidden;
-    margin-bottom: 44px;
+    margin-bottom: 40px;
     width: 100%;
-    max-width: 560px;
+    max-width: 540px;
   }
   .strip-item {
     flex: 1;
-    min-width: 120px;
-    padding: 14px 12px;
+    min-width: 110px;
+    padding: 14px 10px;
     text-align: center;
     border-right: 1px solid rgba(255,255,255,0.1);
   }
@@ -118,52 +110,58 @@
   .strip-label { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.45); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2px; }
   .strip-value { font-size: 13px; font-weight: 600; color: var(--white); }
 
-  /* ── BUTTONS ── */
-  .btn-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    justify-content: center;
-    margin-bottom: 48px;
+  /* ── WHATSAPP SECTION ── */
+  .wa-box {
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 28px 24px;
+    margin-bottom: 32px;
+  }
+  .wa-box-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orange-light);
+    margin-bottom: 10px;
+  }
+  .wa-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 3vw, 22px);
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .wa-box p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.65;
+    margin-bottom: 20px;
   }
 
-  .btn {
+  .btn-whatsapp {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    font-size: 16px;
+    background: var(--green);
+    color: white;
+    font-size: 17px;
     font-weight: 700;
-    padding: 16px 32px;
+    padding: 16px 36px;
     border-radius: 50px;
     text-decoration: none;
     font-family: 'DM Sans', sans-serif;
-    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-    cursor: pointer;
-    border: none;
+    transition: all 0.2s;
+    box-shadow: 0 6px 24px rgba(26,158,82,0.4);
     white-space: nowrap;
-  }
-  .btn:hover { transform: translateY(-2px); }
-  .btn-icon { font-size: 20px; }
-
-  .btn-whatsapp {
-    background: var(--green);
-    color: white;
-    box-shadow: 0 6px 24px rgba(37,211,102,0.35);
   }
   .btn-whatsapp:hover {
     background: var(--green-dark);
-    box-shadow: 0 10px 32px rgba(37,211,102,0.45);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(26,158,82,0.5);
   }
-
-  .btn-calendar {
-    background: var(--blue-cal);
-    color: white;
-    box-shadow: 0 6px 24px rgba(66,133,244,0.35);
-  }
-  .btn-calendar:hover {
-    background: var(--blue-cal-dark);
-    box-shadow: 0 10px 32px rgba(66,133,244,0.45);
-  }
+  .btn-icon { font-size: 20px; }
 
   /* ── DIVIDER ── */
   .divider {
@@ -174,10 +172,10 @@
 
   .tip {
     font-size: 13px;
-    color: rgba(255,255,255,0.45);
+    color: rgba(255,255,255,0.42);
     line-height: 1.65;
   }
-  .tip strong { color: rgba(255,255,255,0.7); }
+  .tip a { color: var(--orange-light); text-decoration: none; }
 
   /* ── FOOTER ── */
   footer {
@@ -211,7 +209,7 @@
 
   @media (max-width: 480px) {
     nav { padding: 12px 16px; }
-    .btn { font-size: 15px; padding: 14px 24px; }
+    .btn-whatsapp { font-size: 15px; padding: 14px 24px; }
     .session-strip { flex-direction: column; }
     .strip-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
     .strip-item:last-child { border-bottom: none; }
@@ -230,9 +228,18 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '800875292318852');
 fbq('track', 'PageView');
-fbq('track', 'Lead');
+// Fire Lead event only once per browser session (not on refresh or direct access)
+try {
+  if (!sessionStorage.getItem('mv_lead_fired')) {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('name')) {
+      fbq('track', 'Lead');
+      sessionStorage.setItem('mv_lead_fired', '1');
+    }
+  }
+} catch(e) {}
 </script>
-<noscript><img height="1" src="https://www.facebook.com/tr?id=800875292318852&amp;ev=PageView&amp;noscript=1" style="display:none" width="1"/></noscript>
+<noscript><img height="1" src="https://www.facebook.com/tr?id=800875292318852&ev=PageView&noscript=1" style="display:none" width="1"/></noscript>
 <!-- End Meta Pixel Code -->
 
 </head>
@@ -249,22 +256,17 @@ fbq('track', 'Lead');
 
     <span class="confetti">🎉</span>
 
-    <h1 id="greeting">You're <em>In!</em></h1>
+    <h1>Congratulations! <em id="greetingName"></em>You're In!</h1>
 
     <p class="seat-confirmed">
-      Your seat is confirmed for the <strong>Champion Parenting Masterclass</strong><br>
-      on <strong>7<sup>th</sup> June 2026, 11:00 AM – 12:30 PM IST.</strong>
-    </p>
-    <p class="email-note">
-      We've emailed your confirmation and Zoom link details.<br>
-      Add it to your calendar so you don't miss it.
+      Your <strong>FREE seat</strong> for the <strong>Champion Parenting Masterclass</strong> is confirmed.
     </p>
 
     <div class="session-strip">
       <div class="strip-item">
         <div class="strip-icon">📅</div>
         <div class="strip-label">Date</div>
-        <div class="strip-value">7<sup>th</sup> June 2026</div>
+        <div class="strip-value">Sun, 29<sup>th</sup> Nov 2026</div>
       </div>
       <div class="strip-item">
         <div class="strip-icon">⏰</div>
@@ -279,27 +281,27 @@ fbq('track', 'Lead');
       <div class="strip-item">
         <div class="strip-icon">🗣️</div>
         <div class="strip-label">Language</div>
-        <div class="strip-value">KangLish</div>
+        <div class="strip-value">Kannada + English</div>
       </div>
     </div>
 
-    <div class="btn-row">
+    <!-- WHATSAPP CTA — primary action -->
+    <div class="wa-box">
+      <div class="wa-box-title">⚡ One More Important Step</div>
+      <h2>Join Our Official WhatsApp Group</h2>
+      <p>Receive masterclass reminders, the Zoom joining details and all important updates directly on WhatsApp.</p>
       <a href="https://chat.whatsapp.com/EwtXBJfsNt2I00DGId0GJr"
-         target="_blank" rel="noopener" class="btn btn-whatsapp">
-        <span class="btn-icon">💬</span> Join WhatsApp Group
-      </a>
-      <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Champion+Parenting+Masterclass+%E2%80%94+ManoVikasa&dates=20260607T053000Z%2F20260607T070000Z&details=Free+90-minute+live+parenting+masterclass+by+Santhosh+L.+%7C+ManoVikasa+%E2%80%94+Champion+Parenting.%0A%0AZoom+link+will+be+shared+via+email+after+registration.%0A%0ATopics%3A+Screen+Time%2C+Tantrums%2C+Shouting+%26+Guilt%2C+Discipline&location=Zoom+%28Link+via+email%29&sf=true&output=xml"
-         target="_blank" rel="noopener" class="btn btn-calendar">
-        <span class="btn-icon">📅</span> Add to Google Calendar
+         target="_blank" rel="noopener" class="btn-whatsapp">
+        <span class="btn-icon">💬</span> Join the WhatsApp Group
       </a>
     </div>
 
     <hr class="divider">
 
     <p class="tip">
-      <strong>Check your inbox</strong> for the confirmation email with your Zoom link.<br>
+      We've also emailed your confirmation to your registered email address.<br>
       Didn't receive it? Check your spam folder or write to us at
-      <a href="mailto:support@manovikasa.com" style="color:var(--orange-light);text-decoration:none;">support@manovikasa.com</a>
+      <a href="mailto:support@manovikasa.com">support@manovikasa.com</a>
     </p>
 
   </div>
@@ -318,11 +320,21 @@ fbq('track', 'Lead');
 </footer>
 
 <script>
-const params = new URLSearchParams(window.location.search);
-const name = params.get('name');
-if (name) {
-  document.getElementById('greeting').innerHTML = "You're <em>In, " + name + "!</em>";
-}
+// Safely render name from URL param using textContent (no innerHTML on user data)
+(function() {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var name = params.get('name');
+    if (name) {
+      // Decode and sanitise: strip anything that isn't a basic name character
+      var safeName = decodeURIComponent(name).replace(/[^a-zA-Zఀ-౿\s'\-]/g, '').trim();
+      if (safeName) {
+        var el = document.getElementById('greetingName');
+        el.textContent = safeName + ', ';
+      }
+    }
+  } catch(e) {}
+})();
 </script>
 </body>
 </html>
