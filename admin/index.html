@@ -311,35 +311,50 @@
         'Please open this page over https:// — this browser blocked the security features it needs.';
       return;
     }
-    if (token && sessionStorage.getItem('mv-admin-owner')) {
-      // Reconstruct apiBase from sessionStorage
-      window.__keyBlob = { owner: sessionStorage.getItem('mv-admin-owner'), repo: sessionStorage.getItem('mv-admin-repo') };
+
+    // owner/repo are stored in localStorage (not secret; persist across sessions)
+    var owner = localStorage.getItem('mv-admin-owner');
+    var repo  = localStorage.getItem('mv-admin-repo');
+
+    // If we have a live token AND know the repo, go straight to editor
+    if (token && owner && repo) {
+      apiBase = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/';
+      window.__keyBlob = window.__keyBlob || { owner: owner, repo: repo };
       openEditor(); return;
     }
-    // Try to fetch key.json without auth — it's public
-    var tempBase = window.location.href.replace(/\/admin\/.*$/, '/').replace(/\/$/, '');
-    // We don't know the API base yet, so we need to try fetching key.json from the page's own origin
-    // but that only works on GitHub Pages. For the first load, check if there's a key.json here.
-    // We'll use a relative fetch to key.json (served by GitHub Pages at the same origin).
-    var keyRes;
+
+    // If we know owner/repo, fetch key.json via GitHub API (always fresh — no Pages delay)
+    if (owner && repo) {
+      apiBase = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/';
+      var res = await gh('GET', KEY_PATH);
+      if (res.ok) {
+        keyFileSha = res.json.sha;
+        window.__keyBlob = JSON.parse(b64ToText(res.json.content));
+        window.__keyBlob.owner = owner;
+        window.__keyBlob.repo  = repo;
+        show('login'); $('l-pass').focus(); return;
+      }
+      // GitHub API failed — fall through to Pages fetch
+    }
+
+    // Fallback: fetch key.json from GitHub Pages URL
     try {
-      var r = await fetch('../admin/key.json?t=' + Date.now(), { cache: 'no-store' });
+      var r = await fetch('key.json?t=' + Date.now(), { cache: 'no-store' });
       if (r.ok) {
         var blob = await r.json();
         window.__keyBlob = blob;
-        // Set apiBase from stored owner/repo
         if (blob.owner && blob.repo) {
+          localStorage.setItem('mv-admin-owner', blob.owner);
+          localStorage.setItem('mv-admin-repo',  blob.repo);
           apiBase = 'https://api.github.com/repos/' + blob.owner + '/' + blob.repo + '/contents/';
-          // Fetch keyFileSha via GitHub API
           var ghRes = await gh('GET', KEY_PATH);
           if (ghRes.ok) keyFileSha = ghRes.json.sha;
         }
-        show('login');
-        $('l-pass').focus();
-        return;
+        show('login'); $('l-pass').focus(); return;
       }
     } catch(e) {}
-    // No key.json yet → first-time setup
+
+    // Nothing found → first-time setup
     show('setup');
   }
 
@@ -365,9 +380,7 @@
   }
 
   function clearSession() {
-    sessionStorage.removeItem('mv-admin-token');
-    sessionStorage.removeItem('mv-admin-owner');
-    sessionStorage.removeItem('mv-admin-repo');
+    sessionStorage.removeItem('mv-admin-token'); // token only — owner/repo stay in localStorage
     token = null;
   }
 
@@ -379,8 +392,9 @@
     try {
       token = await decryptToken(window.__keyBlob, $('l-pass').value);
       sessionStorage.setItem('mv-admin-token', token);
-      sessionStorage.setItem('mv-admin-owner', window.__keyBlob.owner);
-      sessionStorage.setItem('mv-admin-repo',  window.__keyBlob.repo);
+      // Keep owner/repo fresh in localStorage so next session can skip setup
+      if (window.__keyBlob.owner) localStorage.setItem('mv-admin-owner', window.__keyBlob.owner);
+      if (window.__keyBlob.repo)  localStorage.setItem('mv-admin-repo',  window.__keyBlob.repo);
       $('l-pass').value = '';
       await openEditor();
     } catch (err) {
@@ -463,8 +477,8 @@
     window.__keyBlob = blob;
     token = tok;
     sessionStorage.setItem('mv-admin-token', token);
-    sessionStorage.setItem('mv-admin-owner', blob.owner);
-    sessionStorage.setItem('mv-admin-repo',  blob.repo);
+    localStorage.setItem('mv-admin-owner', blob.owner);  // persist across sessions
+    localStorage.setItem('mv-admin-repo',  blob.repo);
     await openEditor();
     message('edit-msg', '✅ Setup complete! From now on you only need your password.', true);
   });

@@ -5,7 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Register — Champion Parenting Masterclass | ManoVikasa</title>
 <meta name="description" content="Reserve your FREE seat for the Champion Parenting Masterclass on 29th November 2026, 11:00 AM IST. Live on Zoom in Kannada + English.">
-<script src="settings.js"></script>
+<!-- Load settings.js fresh every time (no-cache) so admin changes show immediately -->
+<script>
+(function(){
+  var r=new XMLHttpRequest();
+  r.open('GET','settings.js?t='+Date.now(),false);
+  try{r.send();}catch(e){}
+  if(r.status===200) try{(new Function(r.responseText))();}catch(e){}
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>

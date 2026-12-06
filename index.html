@@ -6,7 +6,15 @@
 <title>Champion Parenting Masterclass — Free Live Webinar | ManoVikasa</title>
 <meta name="description" content="Discover why your child doesn't listen, cries over small things and constantly asks for the phone — and how you can start responding differently. Free 90-minute live masterclass in Kannada + English.">
 <!-- ManoVikasa site settings (date, WhatsApp link) — updated by admin page -->
-<script src="settings.js"></script>
+<!-- Load settings.js fresh every time (no-cache) so admin changes show immediately -->
+<script>
+(function(){
+  var r=new XMLHttpRequest();
+  r.open('GET','settings.js?t='+Date.now(),false);
+  try{r.send();}catch(e){}
+  if(r.status===200) try{(new Function(r.responseText))();}catch(e){}
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
