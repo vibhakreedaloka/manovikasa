@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ManoVikasa — Site Settings</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: #0F2347;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1a2b45;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      padding: 32px 28px;
+      border-radius: 16px;
+      background: #FFF8F0;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .logo {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #E8832A;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 6px; color: #1B3A6B; font-size: 22px; font-weight: 700; }
+    .hint { margin: 0 0 22px; color: #5a6e8a; font-size: 14px; line-height: 1.5; }
+    label { display: block; margin: 16px 0 6px; font-size: 14px; font-weight: 600; color: #1B3A6B; }
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #c8d4e0;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 15px;
+      color: #1a2b45;
+      font-family: inherit;
+    }
+    input { height: 44px; }
+    textarea { resize: vertical; min-height: 60px; line-height: 1.4; }
+    input:focus, textarea:focus { outline: 2px solid #E8832A; border-color: transparent; }
+    button {
+      width: 100%;
+      height: 46px;
+      margin-top: 22px;
+      border: 0;
+      border-radius: 8px;
+      background: #E8832A;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    button:hover { background: #c46820; }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    .link {
+      display: inline-block;
+      width: auto;
+      height: auto;
+      margin: 18px 0 0;
+      padding: 0;
+      background: none;
+      color: #1B3A6B;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: underline;
+    }
+    .link:hover { color: #E8832A; background: none; }
+    .msg { margin-top: 16px; padding: 10px 12px; border-radius: 8px; font-size: 14px; line-height: 1.45; display: none; }
+    .msg.show { display: block; }
+    .msg.ok { background: #e3f5e6; color: #1e6b2e; }
+    .msg.err { background: #fde4e8; color: #9b2646; }
+    .preview {
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #1B3A6B;
+      color: #fff;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .preview strong { display: block; font-size: 16px; margin-top: 2px; color: #F5A455; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .small { font-size: 12px; color: #7a8a9b; margin-top: 6px; }
+    @media (max-width: 400px) { .row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <span class="logo">🌱 ManoVikasa</span>
+
+  <!-- Loading -->
+  <div class="view active" id="view-loading">
+    <h1>Site Settings</h1>
+    <p class="hint">Loading…</p>
+  </div>
+
+  <!-- First-time setup -->
+  <div class="view" id="view-setup">
+    <h1>First-time Setup</h1>
+    <p class="hint">Enter the GitHub repository URL for this site, paste a GitHub access token (with <em>Contents: Read and write</em> permission), and choose a password. The token is saved encrypted — after this you only need the password.</p>
+    <form id="setup-form">
+      <label for="s-repo">GitHub Repository URL</label>
+      <input id="s-repo" type="url" autocomplete="off" placeholder="https://github.com/username/repo-name" required>
+      <label for="s-token">GitHub Access Token</label>
+      <input id="s-token" type="password" autocomplete="off" placeholder="github_pat_…" required>
+      <label for="s-pass">New Password</label>
+      <input id="s-pass" type="password" autocomplete="new-password" minlength="10" required>
+      <p class="small">At least 10 characters. A short phrase is easiest to remember.</p>
+      <label for="s-pass2">Repeat Password</label>
+      <input id="s-pass2" type="password" autocomplete="new-password" minlength="10" required>
+      <button type="submit">Save Setup</button>
+    </form>
+    <div class="msg" id="setup-msg"></div>
+    <button class="link" type="button" id="to-login" hidden>Back to login</button>
+  </div>
+
+  <!-- Login -->
+  <div class="view" id="view-login">
+    <h1>Site Settings</h1>
+    <p class="hint">Enter your password to update the webinar date, time, and WhatsApp group link.</p>
+    <form id="login-form">
+      <label for="l-pass">Password</label>
+      <input id="l-pass" type="password" autocomplete="current-password" required>
+      <button type="submit">Log In</button>
+    </form>
+    <div class="msg" id="login-msg"></div>
+    <button class="link" type="button" id="to-setup">Forgot password / new token</button>
+  </div>
+
+  <!-- Edit settings -->
+  <div class="view" id="view-edit">
+    <h1>Update Site Settings</h1>
+    <p class="hint">Changes go live for all visitors about one minute after you save.</p>
+    <form id="edit-form">
+      <div class="row">
+        <div>
+          <label for="e-date">Webinar Date</label>
+          <input id="e-date" type="date" required>
+        </div>
+        <div>
+          <label for="e-time">Time (IST, 24h)</label>
+          <input id="e-time" type="time" required>
+        </div>
+      </div>
+      <label for="e-wa">WhatsApp Group Link</label>
+      <textarea id="e-wa" placeholder="https://chat.whatsapp.com/…" rows="2" required></textarea>
+      <div class="preview">
+        <div>Visitors will see:</div>
+        <strong id="preview-date">–</strong>
+        <strong id="preview-time">–</strong>
+        <strong id="preview-wa" style="font-size:13px; word-break:break-all;">–</strong>
+      </div>
+      <button type="submit">Save Changes</button>
+    </form>
+    <div class="msg" id="edit-msg"></div>
+    <button class="link" type="button" id="logout">Log Out</button>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  // ---------- Constants ----------
+  var BRANCH = 'main';
+  var SETTINGS_PATH = 'settings.js';
+  var KEY_PATH = 'admin/key.json';
+  var PBKDF2_ROUNDS = 600000;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var token = sessionStorage.getItem('mv-admin-token');
+  var settingsSha = null;
+  var keyFileSha = null;
+  var apiBase = null;   // set after key.json is read
+
+  function show(view) {
+    document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('active'); });
+    $('view-' + view).classList.add('active');
+  }
+  function message(id, text, ok) {
+    var el = $(id);
+    el.textContent = text;
+    el.className = 'msg show ' + (ok ? 'ok' : 'err');
+  }
+  function clearMessage(id) { $(id).className = 'msg'; }
+
+  // ---------- base64 helpers ----------
+  function b64encodeBytes(bytes) {
+    var s = ''; bytes = new Uint8Array(bytes);
+    for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return btoa(s);
+  }
+  function b64decodeBytes(str) {
+    var s = atob(str), out = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+    return out;
+  }
+  function textToB64(text) { return b64encodeBytes(new TextEncoder().encode(text)); }
+  function b64ToText(b64) { return new TextDecoder().decode(b64decodeBytes(b64.replace(/\s/g, ''))); }
+
+  // ---------- PBKDF2 + AES-GCM ----------
+  async function deriveKey(password, salt, rounds) {
+    var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: salt, iterations: rounds, hash: 'SHA-256' },
+      base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  async function encryptToken(tok, password) {
+    var salt = crypto.getRandomValues(new Uint8Array(16));
+    var iv   = crypto.getRandomValues(new Uint8Array(12));
+    var key  = await deriveKey(password, salt, PBKDF2_ROUNDS);
+    var data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(tok));
+    return { v: 2, rounds: PBKDF2_ROUNDS, salt: b64encodeBytes(salt), iv: b64encodeBytes(iv), data: b64encodeBytes(data) };
+  }
+  async function decryptToken(blob, password) {
+    var key  = await deriveKey(password, b64decodeBytes(blob.salt), blob.rounds);
+    var data = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64decodeBytes(blob.iv) }, key, b64decodeBytes(blob.data));
+    return new TextDecoder().decode(data);
+  }
+
+  // ---------- GitHub API ----------
+  function getApiBase() {
+    if (apiBase) return apiBase;
+    if (window.__keyBlob && window.__keyBlob.owner && window.__keyBlob.repo) {
+      apiBase = 'https://api.github.com/repos/' + window.__keyBlob.owner + '/' + window.__keyBlob.repo + '/contents/';
+    }
+    return apiBase;
+  }
+  async function gh(method, path, body, useToken) {
+    var base = getApiBase();
+    if (!base) throw new Error('Repository not configured');
+    var headers = { 'Accept': 'application/vnd.github+json' };
+    if (useToken) headers['Authorization'] = 'Bearer ' + useToken;
+    var url = base + path + (method === 'GET' ? '?ref=' + BRANCH + '&t=' + Date.now() : '');
+    var res = await fetch(url, {
+      method: method,
+      headers: headers,
+      body: body ? JSON.stringify(body) : undefined,
+      cache: 'no-store'
+    });
+    var json = null;
+    try { json = await res.json(); } catch (e) {}
+    return { status: res.status, ok: res.ok, json: json };
+  }
+  function explain(res, repo) {
+    if (res.status === 401) return 'GitHub did not accept the token. It may have expired — use "Forgot password / new token" to set up again.';
+    if (res.status === 403) return 'The token does not have write access to this repository. It needs "Contents: Read and write" permission.';
+    if (res.status === 404) return 'Could not find the repository' + (repo ? ' (' + repo + ')' : '') + ', or the token cannot see it.';
+    if (res.status === 409) return 'The file changed while you were editing. Log out, log in again, then retry.';
+    return 'Something went wrong (GitHub returned ' + res.status + '). Please try again.';
+  }
+  function parseOwnerRepo(url) {
+    var m = /github\.com\/([^/\s]+)\/([^/\s]+?)(\.git)?\s*$/.exec((url || '').trim());
+    return m ? { owner: m[1], repo: m[2] } : null;
+  }
+
+  // ---------- Preview helpers ----------
+  function formatDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return '–';
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    var day = +m[3];
+    var sfx = (day % 100 >= 11 && day % 100 <= 13) ? 'th' : ({ 1:'st', 2:'nd', 3:'rd' }[day % 10] || 'th');
+    return d.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }) + ' | ' + day + sfx + ' ' +
+      d.toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' }) + ' ' + m[1];
+  }
+  function formatTime(hhmm) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(hhmm || '');
+    if (!m) return '–';
+    var h = +m[1], ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    return (h < 10 ? '0' : '') + h + ':' + m[2] + ' ' + ampm + ' IST';
+  }
+  function updatePreview() {
+    $('preview-date').textContent = formatDate($('e-date').value);
+    $('preview-time').textContent = formatTime($('e-time').value);
+    var wa = ($('e-wa').value || '').trim();
+    $('preview-wa').textContent = wa || '–';
+  }
+  function buildSettingsFile(date, time, waUrl) {
+    return '// ManoVikasa site settings — edit via /admin/ or by hand.\n' +
+      '// webinarDate: YYYY-MM-DD  |  webinarTime: HH:MM 24-hour IST  |  whatsappUrl: full invite link\n' +
+      'window.MV_SETTINGS = {\n' +
+      '  "webinarDate": "' + date + '",\n' +
+      '  "webinarTime": "' + time + '",\n' +
+      '  "whatsappUrl": "' + waUrl.replace(/"/g, '\\"') + '"\n' +
+      '};\n';
+  }
+
+  // ---------- Startup ----------
+  async function start() {
+    if (!window.crypto || !crypto.subtle) {
+      $('view-loading').querySelector('.hint').textContent =
+        'Please open this page over https:// — this browser blocked the security features it needs.';
+      return;
+    }
+    if (token && sessionStorage.getItem('mv-admin-owner')) {
+      // Reconstruct apiBase from sessionStorage
+      window.__keyBlob = { owner: sessionStorage.getItem('mv-admin-owner'), repo: sessionStorage.getItem('mv-admin-repo') };
+      openEditor(); return;
+    }
+    // Try to fetch key.json without auth — it's public
+    var tempBase = window.location.href.replace(/\/admin\/.*$/, '/').replace(/\/$/, '');
+    // We don't know the API base yet, so we need to try fetching key.json from the page's own origin
+    // but that only works on GitHub Pages. For the first load, check if there's a key.json here.
+    // We'll use a relative fetch to key.json (served by GitHub Pages at the same origin).
+    var keyRes;
+    try {
+      var r = await fetch('../admin/key.json?t=' + Date.now(), { cache: 'no-store' });
+      if (r.ok) {
+        var blob = await r.json();
+        window.__keyBlob = blob;
+        // Set apiBase from stored owner/repo
+        if (blob.owner && blob.repo) {
+          apiBase = 'https://api.github.com/repos/' + blob.owner + '/' + blob.repo + '/contents/';
+          // Fetch keyFileSha via GitHub API
+          var ghRes = await gh('GET', KEY_PATH);
+          if (ghRes.ok) keyFileSha = ghRes.json.sha;
+        }
+        show('login');
+        $('l-pass').focus();
+        return;
+      }
+    } catch(e) {}
+    // No key.json yet → first-time setup
+    show('setup');
+  }
+
+  // ---------- Open editor (after login) ----------
+  async function openEditor() {
+    show('edit');
+    clearMessage('edit-msg');
+    var res = await gh('GET', SETTINGS_PATH, null, token);
+    if (!res.ok) {
+      if (res.status === 401) { clearSession(); }
+      message('edit-msg', explain(res), false);
+      return;
+    }
+    settingsSha = res.json.sha;
+    var text = b64ToText(res.json.content);
+    var d  = /"webinarDate"\s*:\s*"([^"]*)"/.exec(text);
+    var t  = /"webinarTime"\s*:\s*"([^"]*)"/.exec(text);
+    var wa = /"whatsappUrl"\s*:\s*"([^"]*)"/.exec(text);
+    $('e-date').value = d  ? d[1]  : '';
+    $('e-time').value = t  ? t[1]  : '11:00';
+    $('e-wa').value   = wa ? wa[1] : '';
+    updatePreview();
+  }
+
+  function clearSession() {
+    sessionStorage.removeItem('mv-admin-token');
+    sessionStorage.removeItem('mv-admin-owner');
+    sessionStorage.removeItem('mv-admin-repo');
+    token = null;
+  }
+
+  // ---------- Login ----------
+  $('login-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = this.querySelector('button'); btn.disabled = true; btn.textContent = 'Checking…';
+    clearMessage('login-msg');
+    try {
+      token = await decryptToken(window.__keyBlob, $('l-pass').value);
+      sessionStorage.setItem('mv-admin-token', token);
+      sessionStorage.setItem('mv-admin-owner', window.__keyBlob.owner);
+      sessionStorage.setItem('mv-admin-repo',  window.__keyBlob.repo);
+      $('l-pass').value = '';
+      await openEditor();
+    } catch (err) {
+      message('login-msg', 'Wrong password. Please try again.', false);
+    }
+    btn.disabled = false; btn.textContent = 'Log In';
+  });
+
+  // ---------- Save settings ----------
+  $('e-date').addEventListener('input', updatePreview);
+  $('e-time').addEventListener('input', updatePreview);
+  $('e-wa').addEventListener('input', updatePreview);
+
+  $('edit-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var date = $('e-date').value.trim();
+    var time = $('e-time').value.trim();
+    var wa   = $('e-wa').value.trim();
+    if (!date || !time || !wa) { message('edit-msg', 'Please fill in all three fields.', false); return; }
+    if (!/^https?:\/\//.test(wa)) { message('edit-msg', 'WhatsApp link should start with https://', false); return; }
+    var btn = this.querySelector('button'); btn.disabled = true; btn.textContent = 'Saving…';
+    clearMessage('edit-msg');
+    var res = await gh('PUT', SETTINGS_PATH, {
+      message: 'Admin: webinar set to ' + date + ' ' + time + ', WA link updated',
+      content: textToB64(buildSettingsFile(date, time, wa)),
+      sha: settingsSha,
+      branch: BRANCH
+    }, token);
+    if (res.ok) {
+      settingsSha = res.json.content.sha;
+      message('edit-msg',
+        '✅ Saved! The landing page will update in about a minute.\n' +
+        'Date: ' + formatDate(date) + ' · Time: ' + formatTime(time), true);
+    } else {
+      message('edit-msg', explain(res), false);
+    }
+    btn.disabled = false; btn.textContent = 'Save Changes';
+  });
+
+  // ---------- First-time setup ----------
+  $('setup-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    clearMessage('setup-msg');
+    var repoUrl = $('s-repo').value.trim();
+    var tok     = $('s-token').value.trim();
+    var p1      = $('s-pass').value;
+    var p2      = $('s-pass2').value;
+
+    var parsed = parseOwnerRepo(repoUrl);
+    if (!parsed) { message('setup-msg', 'Could not parse that URL. Paste the full GitHub repository URL, e.g. https://github.com/username/repo-name', false); return; }
+    if (p1.length < 10) { message('setup-msg', 'Password must be at least 10 characters.', false); return; }
+    if (p1 !== p2) { message('setup-msg', 'The two passwords do not match.', false); return; }
+
+    var btn = this.querySelector('button'); btn.disabled = true; btn.textContent = 'Setting up…';
+
+    // Set apiBase so gh() works
+    apiBase = 'https://api.github.com/repos/' + parsed.owner + '/' + parsed.repo + '/contents/';
+
+    // Verify token can read settings.js
+    var check = await gh('GET', SETTINGS_PATH, null, tok);
+    if (!check.ok) {
+      message('setup-msg', explain(check, parsed.owner + '/' + parsed.repo), false);
+      btn.disabled = false; btn.textContent = 'Save Setup'; return;
+    }
+
+    // Encrypt token and store owner+repo in blob (v:2)
+    var blob = await encryptToken(tok, p1);
+    blob.owner = parsed.owner;
+    blob.repo  = parsed.repo;
+
+    var existing = await gh('GET', KEY_PATH, null, tok);
+    var body = { message: 'Admin: store encrypted access key', content: textToB64(JSON.stringify(blob, null, 2) + '\n'), branch: BRANCH };
+    if (existing.ok) body.sha = existing.json.sha;
+
+    var res = await gh('PUT', KEY_PATH, body, tok);
+    btn.disabled = false; btn.textContent = 'Save Setup';
+    if (!res.ok) { message('setup-msg', explain(res), false); return; }
+
+    $('s-repo').value = $('s-token').value = $('s-pass').value = $('s-pass2').value = '';
+    window.__keyBlob = blob;
+    token = tok;
+    sessionStorage.setItem('mv-admin-token', token);
+    sessionStorage.setItem('mv-admin-owner', blob.owner);
+    sessionStorage.setItem('mv-admin-repo',  blob.repo);
+    await openEditor();
+    message('edit-msg', '✅ Setup complete! From now on you only need your password.', true);
+  });
+
+  // ---------- Navigation ----------
+  $('to-setup').addEventListener('click', function () { $('to-login').hidden = false; show('setup'); });
+  $('to-login').addEventListener('click', function () { show('login'); });
+  $('logout').addEventListener('click', function () {
+    clearSession();
+    if (window.__keyBlob) show('login'); else { apiBase = null; show('setup'); }
+  });
+
+  start();
+})();
+</script>
+</body>
+</html>

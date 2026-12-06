@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Champion Parenting Masterclass — Free Live Webinar | ManoVikasa</title>
 <meta name="description" content="Discover why your child doesn't listen, cries over small things and constantly asks for the phone — and how you can start responding differently. Free 90-minute live masterclass in Kannada + English.">
+<!-- ManoVikasa site settings (date, WhatsApp link) — updated by admin page -->
+<script src="settings.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -222,7 +224,7 @@ fbq('track', 'PageView');
 
 <!-- HERO -->
 <section class="hero">
-  <div class="free-badge">🎁 Free Live Masterclass — 29<sup>th</sup> November 2026</div>
+  <div class="free-badge">🎁 Free Live Masterclass — <span id="mv-date-badge">29<sup>th</sup> November 2026</span></div>
   <h1>Champion Parenting Masterclass</h1>
   <p class="hero-headline">Tired of Repeating, Shouting and Fighting With Your Child?</p>
   <p class="hero-sub">
@@ -232,7 +234,7 @@ fbq('track', 'PageView');
     <div class="session-item">
       <div class="session-icon">📅</div>
       <div class="session-label">Date</div>
-      <div class="session-value">Sunday, 29<sup>th</sup> Nov 2026</div>
+      <div class="session-value"><span id="mv-date-hero">Sunday, 29<sup>th</sup> Nov 2026</span></div>
     </div>
     <div class="session-item">
       <div class="session-icon">⏰</div>
@@ -360,7 +362,7 @@ fbq('track', 'PageView');
 <!-- DIVIDER CTA -->
 <div class="divider-cta">
   <a href="register.html" class="cta-btn">Reserve My FREE Seat</a>
-  <p>100% Free · Sunday, 29<sup>th</sup> November 2026 · 11:00 AM IST</p>
+  <p>100% Free · <span id="mv-date-cta-1">Sunday, 29<sup>th</sup> November 2026</span> · 11:00 AM IST</p>
 </div>
 
 <!-- MEET YOUR TRAINER -->
@@ -452,7 +454,7 @@ fbq('track', 'PageView');
 <!-- DIVIDER CTA -->
 <div class="divider-cta">
   <a href="register.html" class="cta-btn">Reserve My FREE Seat</a>
-  <p>100% Free · 29<sup>th</sup> November 2026 · 11:00 AM IST</p>
+  <p>100% Free · <span id="mv-date-cta-2">29<sup>th</sup> November 2026</span> · 11:00 AM IST</p>
 </div>
 
 <!-- FINAL CTA -->
@@ -473,6 +475,30 @@ fbq('track', 'PageView');
   <p>© 2026 ManoVikasa — Champion Parenting · Built with love for Indian Families</p>
   <p style="margin-top:8px;"><a href="privacy-policy.html">Privacy Policy</a> · <a href="refund-policy.html">Refund Policy</a> · <a href="terms.html">Terms &amp; Conditions</a></p>
 </footer>
+
+<!-- Apply ManoVikasa site settings loaded from settings.js -->
+<script>
+(function(){
+  var s = window.MV_SETTINGS;
+  if (!s || !s.webinarDate) return;
+  try {
+    var d = new Date(s.webinarDate + 'T00:00:00');
+    if (isNaN(d.getTime())) return;
+    var n = d.getDate();
+    var sfx = (n > 3 && n < 21) ? 'th' : (['th','st','nd','rd','th'][Math.min(n % 10, 4)]);
+    var MO = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var MS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var DO = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    var sup = '<sup>' + sfx + '</sup>';
+    var yr = d.getFullYear(), mo = d.getMonth(), dy = d.getDay();
+    function setH(id, html){ var el=document.getElementById(id); if(el) el.innerHTML=html; }
+    setH('mv-date-badge',  n + sup + ' ' + MO[mo] + ' ' + yr);
+    setH('mv-date-hero',   DO[dy] + ', ' + n + sup + ' ' + MS[mo] + ' ' + yr);
+    setH('mv-date-cta-1',  DO[dy] + ', ' + n + sup + ' ' + MO[mo] + ' ' + yr);
+    setH('mv-date-cta-2',  n + sup + ' ' + MO[mo] + ' ' + yr);
+  } catch(e) {}
+})();
+</script>
 
 <script>
 function toggleFaq(btn) {

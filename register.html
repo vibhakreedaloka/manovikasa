@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Register — Champion Parenting Masterclass | ManoVikasa</title>
 <meta name="description" content="Reserve your FREE seat for the Champion Parenting Masterclass on 29th November 2026, 11:00 AM IST. Live on Zoom in Kannada + English.">
+<script src="settings.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -403,7 +404,7 @@ fbq('track', 'PageView');
       <div class="session-row">
         <span class="session-icon">📅</span>
         <span class="session-label">Date</span>
-        <span class="session-value">Sunday, 29<sup>th</sup> November 2026</span>
+        <span class="session-value" id="mv-date-session">Sunday, 29<sup>th</sup> November 2026</span>
       </div>
       <div class="session-row">
         <span class="session-icon">⏰</span>
@@ -464,6 +465,9 @@ fbq('track', 'PageView');
       <div id="formView">
         <h2>Confirm Your FREE Seat</h2>
         <p class="form-sub">Complete your registration below. Fields marked <span style="color:var(--orange)">*</span> are required.</p>
+
+        <!-- Hidden field populated by config.html admin tool via localStorage -->
+        <input type="hidden" id="mv-payload-date" value="29th November 2026">
 
         <form id="regForm" onsubmit="handleSubmit(event)" novalidate>
 
@@ -639,7 +643,7 @@ function handleSubmit(e) {
   const children = document.getElementById('numChildren').value;
 
   const payload = {
-    webinarDate: "29th November 2026",
+    webinarDate: (document.getElementById('mv-payload-date') || {value:'29th November 2026'}).value,
     name:        name,
     email:       email,
     phone:       phone,
@@ -667,6 +671,30 @@ function handleSubmit(e) {
     window.location.href = 'thankyou.html?name=' + firstName;
   });
 }
+</script>
+
+<!-- Apply ManoVikasa site settings loaded from settings.js -->
+<script>
+(function(){
+  var s = window.MV_SETTINGS;
+  if (!s || !s.webinarDate) return;
+  try {
+    var d = new Date(s.webinarDate + 'T00:00:00');
+    if (isNaN(d.getTime())) return;
+    var n = d.getDate();
+    var sfx = (n > 3 && n < 21) ? 'th' : (['th','st','nd','rd','th'][Math.min(n % 10, 4)]);
+    var MO = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var DO = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    var sup = '<sup>' + sfx + '</sup>';
+    var yr = d.getFullYear();
+    var full = DO[d.getDay()] + ', ' + n + sup + ' ' + MO[d.getMonth()] + ' ' + yr;
+    var plain = n + sfx + ' ' + MO[d.getMonth()] + ' ' + yr;
+    var el = document.getElementById('mv-date-session');
+    if (el) el.innerHTML = full;
+    var pd = document.getElementById('mv-payload-date');
+    if (pd) pd.value = plain;
+  } catch(e) {}
+})();
 </script>
 </body>
 </html>

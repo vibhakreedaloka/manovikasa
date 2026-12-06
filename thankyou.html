@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Congratulations! You're In! — Champion Parenting Masterclass | ManoVikasa</title>
 <meta name="robots" content="noindex">
+<script src="settings.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -266,7 +267,7 @@ try {
       <div class="strip-item">
         <div class="strip-icon">📅</div>
         <div class="strip-label">Date</div>
-        <div class="strip-value">Sun, 29<sup>th</sup> Nov 2026</div>
+        <div class="strip-value"><span id="mv-strip-date">Sun, 29<sup>th</sup> Nov 2026</span></div>
       </div>
       <div class="strip-item">
         <div class="strip-icon">⏰</div>
@@ -290,7 +291,7 @@ try {
       <div class="wa-box-title">⚡ One More Important Step</div>
       <h2>Join Our Official WhatsApp Group</h2>
       <p>Receive masterclass reminders, the Zoom joining details and all important updates directly on WhatsApp.</p>
-      <a href="https://chat.whatsapp.com/EwtXBJfsNt2I00DGId0GJr"
+      <a id="mv-wa-link" href="https://chat.whatsapp.com/EwtXBJfsNt2I00DGId0GJr"
          target="_blank" rel="noopener" class="btn-whatsapp">
         <span class="btn-icon">💬</span> Join the WhatsApp Group
       </a>
@@ -318,6 +319,32 @@ try {
   </div>
   <p class="footer-copy">© 2026 ManoVikasa — Champion Parenting · Built with love for Indian Families</p>
 </footer>
+
+<!-- Apply ManoVikasa site settings loaded from settings.js -->
+<script>
+(function(){
+  var s = window.MV_SETTINGS;
+  if (!s) return;
+  try {
+    if (s.webinarDate) {
+      var d = new Date(s.webinarDate + 'T00:00:00');
+      if (!isNaN(d.getTime())) {
+        var n = d.getDate();
+        var sfx = (n > 3 && n < 21) ? 'th' : (['th','st','nd','rd','th'][Math.min(n % 10, 4)]);
+        var MS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        var DS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+        var strip = DS[d.getDay()] + ', ' + n + '<sup>' + sfx + '</sup> ' + MS[d.getMonth()] + ' ' + d.getFullYear();
+        var el = document.getElementById('mv-strip-date');
+        if (el) el.innerHTML = strip;
+      }
+    }
+    if (s.whatsappUrl) {
+      var wa = document.getElementById('mv-wa-link');
+      if (wa) wa.href = s.whatsappUrl;
+    }
+  } catch(e) {}
+})();
+</script>
 
 <script>
 // Safely render name from URL param using textContent (no innerHTML on user data)
