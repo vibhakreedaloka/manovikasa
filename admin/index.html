@@ -305,7 +305,18 @@
   }
 
   // ---------- Startup ----------
+  // Never leave the user stuck on "Loading…": if anything fails or hangs, fall back to login/setup.
+  function bail(msg) {
+    if (!$('view-loading').classList.contains('active')) return;
+    if (window.__keyBlob) { show('login'); } else { show('setup'); }
+  }
   async function start() {
+    var watchdog = setTimeout(function () { bail(); }, 7000);
+    try { await startInner(); }
+    catch (e) { console.error('admin start failed', e); bail(); }
+    finally { clearTimeout(watchdog); }
+  }
+  async function startInner() {
     if (!window.crypto || !crypto.subtle) {
       $('view-loading').querySelector('.hint').textContent =
         'Please open this page over https:// — this browser blocked the security features it needs.';
@@ -326,14 +337,16 @@
     // If we know owner/repo, fetch key.json via GitHub API (always fresh — no Pages delay)
     if (owner && repo) {
       apiBase = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/';
-      var res = await gh('GET', KEY_PATH);
-      if (res.ok) {
-        keyFileSha = res.json.sha;
-        window.__keyBlob = JSON.parse(b64ToText(res.json.content));
-        window.__keyBlob.owner = owner;
-        window.__keyBlob.repo  = repo;
-        show('login'); $('l-pass').focus(); return;
-      }
+      try {
+        var res = await gh('GET', KEY_PATH);
+        if (res.ok) {
+          keyFileSha = res.json.sha;
+          window.__keyBlob = JSON.parse(b64ToText(res.json.content));
+          window.__keyBlob.owner = owner;
+          window.__keyBlob.repo  = repo;
+          show('login'); $('l-pass').focus(); return;
+        }
+      } catch (e) { console.error(e); }
       // GitHub API failed — fall through to Pages fetch
     }
 
